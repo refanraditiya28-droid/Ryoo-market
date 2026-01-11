@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryoo Market</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#111,#000);
+  font-family:Poppins,sans-serif;
+  color:#fff;
+}
+.container{max-width:420px;margin:auto;padding:20px;text-align:center}
+.avatar{
+  width:140px;height:140px;margin:20px auto;
+  border-radius:50%;
+  padding:4px;
+  background:linear-gradient(45deg,#ff00ff,#00ffff);
+  cursor:pointer;
+}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+h1{font-family:Orbitron;margin:10px 0 0}
+.gg{
+  font-family:Orbitron;
+  background:linear-gradient(90deg,#ff0080,#8a2be2);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.card{
+  background:rgba(255,255,255,.05);
+  border-radius:22px;
+  padding:18px;
+  margin:15px 0;
+}
+.price{float:right;color:#ff4fa3;font-family:Orbitron}
+.btn{
+  display:block;margin-top:14px;
+  padding:14px;border-radius:30px;
+  background:#fff;color:#000;
+  font-weight:700;text-decoration:none;
+}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.footer{font-size:12px;opacity:.6;margin:25px 0}
+.admin{
+  position:fixed;top:15px;right:15px;
+  background:#222;padding:10px 14px;
+  border-radius:20px;font-size:12px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="admin" onclick="openAdmin()">ADMIN</div>
+
+<div class="container">
+
+  <!-- FOTO (TAP UNTUK ADMIN) -->
+  <div class="avatar" onclick="pickImage()">
+    <img id="profileImg" src="https://i.imgur.com/8Km9tLL.jpg">
+  </div>
+  <input type="file" id="imgPicker" accept="image/*" hidden>
+
+  <h1 id="brand">RYOO MARKET</h1>
+  <h2 class="gg">MAKIN GG</h2>
+  <p id="desc">Jasa Logo Anime • Esport • UMKM • UI APK</p>
+
+  <div class="card">
+    <b>LOGO 3D</b>
+    <span class="price" id="p3d">20K</span>
+    <a class="btn" onclick="order('3D')">ORDER</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <b>ESPORT</b>
+      <h3 id="pesport">5K</h3>
+      <a class="btn" onclick="order('ESPORT')">PESAN</a>
+    </div>
+    <div class="card">
+      <b>UMKM</b>
+      <h3 id="pumkm">15K</h3>
+      <a class="btn" onclick="order('UMKM')">PESAN</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>UI APK</b>
+    <h3 id="pui">5K</h3>
+    <a class="btn" onclick="order('UI')">ORDER</a>
+  </div>
+
+  <div class="footer">
+    WhatsApp: 0822-0079-83026<br>
+    © Ryoo Market
+  </div>
+
+</div>
+
+<script>
+const WA="62822007983026";
+
+/* ORDER WA OTOMATIS */
+function order(t){
+ let m="";
+ if(t==="ESPORT") m=`🎮 ORDER LOGO ESPORT 🎮
+Budget: 5.000
+Nickname:
+Maskot:
+Warna:`;
+ if(t==="UMKM") m=`🏪 ORDER LOGO UMKM 🏪
+Budget: 15.000
+Nama Brand:
+Bidang Usaha:
+Warna:`;
+ if(t==="3D") m=`✨ ORDER LOGO 3D ✨
+Budget: 20.000
+Nama:
+Karakter:
+Style:`;
+ if(t==="UI") m=`📱 ORDER UI APK 📱
+Nama APK:
+Tema:
+Dark / Anime:`;
+ window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(m));
+}
+
+/* ADMIN HARGA */
+function openAdmin(){
+ const c=prompt("Kode admin:");
+ if(c!=="11051") return alert("Kode salah");
+ document.getElementById("p3d").innerText=prompt("Harga 3D",p3d.innerText);
+ document.getElementById("pesport").innerText=prompt("Harga Esport",pesport.innerText);
+ document.getElementById("pumkm").innerText=prompt("Harga UMKM",pumkm.innerText);
+ document.getElementById("pui").innerText=prompt("Harga UI",pui.innerText);
+}
+
+/* ADMIN GANTI FOTO DARI GALERI */
+function pickImage(){
+ const c=prompt("Kode admin:");
+ if(c!=="11051") return;
+ document.getElementById("imgPicker").click();
+}
+imgPicker.onchange=e=>{
+ const f=e.target.files[0];
+ if(!f) return;
+ const r=new FileReader();
+ r.onload=()=>profileImg.src=r.result;
+ r.readAsDataURL(f);
+};
+</script>
+
+</body>
+</html>
